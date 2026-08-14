@@ -1,0 +1,917 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f6f7f8;
+  color: #072635;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  border: none;
+  background: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* header css */
+.header {
+  height: 72px;
+  margin: 18px 18px 0;
+  padding: 0 28px;
+  background: #ffffff;
+  border-radius: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header-logo {
+  min-width: 160px;
+}
+
+.header-logo span {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.header-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  background: transparent;
+
+  color: #072635;
+
+  cursor: pointer;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.header-nav a {
+  color: #072635;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.header-nav a.active {
+  color: #072635;
+}
+
+.header-profile {
+  min-width: 240px;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 20px;
+}
+
+.doctor-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.doctor-info strong {
+  font-size: 14px;
+}
+
+.doctor-info span {
+  font-size: 12px;
+  color: #707070;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-actions button {
+  cursor: pointer;
+  font-size: 18px;
+}
+
+/* header css 2 */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  font-size: 22px;
+  font-weight: 700;
+
+  color: #072635;
+}
+
+.brand-mark {
+  font-size: 22px;
+}
+
+.navigation {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+
+  margin: 0 auto;
+}
+
+.navigation button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  border: none;
+  background: transparent;
+
+  color: #072635;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  padding: 10px 14px;
+
+  border-radius: 20px;
+
+  cursor: pointer;
+}
+
+.navigation button.active {
+  background: #01d9c2;
+}
+
+.doctor-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.doctor-image {
+  width: 42px;
+  height: 42px;
+}
+
+.doctor-image img {
+  width: 100%;
+  height: 100%;
+
+  border-radius: 50%;
+
+  object-fit: cover;
+}
+
+.doctor-details {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.doctor-details strong {
+  font-size: 12px;
+}
+
+.doctor-details span {
+  font-size: 10px;
+  color: #666;
+}
+
+.header-icon {
+  border: none;
+  background: transparent;
+
+  font-size: 18px;
+
+  cursor: pointer;
+}
+
+/* layout css */
+.dashboard {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr) 300px;
+  gap: 24px;
+
+  margin: 18px;
+}
+
+.main-content {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.right-sidebar {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* patient sidebar css */
+.patients-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 10px;
+
+  margin-bottom: 20px;
+}
+
+.patients-header h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.search-button {
+  border: none;
+  background: transparent;
+
+  font-size: 18px;
+
+  cursor: pointer;
+}
+
+.patient-sidebar {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 20px;
+  min-height: 700px;
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.sidebar-header h2 {
+  font-size: 18px;
+}
+
+.sidebar-header button {
+  cursor: pointer;
+}
+
+.patient-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.patient-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 12px 8px;
+  border-radius: 10px;
+}
+
+.patient-item.active {
+  background: #d8f3f0;
+}
+
+.patient-avatar {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+}
+
+.patient-avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.patient-summary {
+  min-width: 0;
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.patient-summary strong {
+  font-size: 13px;
+}
+
+.patient-summary span {
+  font-size: 11px;
+  color: #707070;
+}
+
+.patient-item > button {
+  cursor: pointer;
+}
+
+/* patient sidebar css 2 */
+.patients-sidebar {
+  padding: 20px 14px;
+}
+
+.patients-sidebar h2 {
+  padding: 0 10px;
+
+  margin-bottom: 20px;
+
+  font-size: 20px;
+}
+
+.patient-item {
+  min-height: 76px;
+
+  padding: 10px;
+
+  border-radius: 12px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+}
+
+.patient-item.active {
+  background: #d6f6f2;
+}
+
+.patient-avatar {
+  width: 42px;
+  height: 42px;
+
+  flex-shrink: 0;
+}
+
+.patient-avatar img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  border-radius: 50%;
+}
+
+.patient-details {
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 3px;
+}
+
+.patient-details strong {
+  font-size: 12px;
+}
+
+.patient-details span {
+  font-size: 10px;
+
+  color: #777;
+}
+
+.patient-menu {
+  border: none;
+  background: transparent;
+
+  font-size: 18px;
+
+  cursor: pointer;
+}
+
+/* diagnosis history css */
+.diagnosis-history {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.diagnosis-history > h2 {
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+.blood-pressure-section {
+  background: #f4effa;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.blood-pressure-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.blood-pressure-header h3 {
+  font-size: 16px;
+}
+
+.blood-pressure-header button {
+  color: #444;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.blood-pressure-chart {
+  height: 220px;
+  flex: 1;
+  min-width: 0;
+}
+
+.vital-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+
+  margin-top: 16px;
+}
+
+.vital-card {
+  min-height: 140px;
+  padding: 16px;
+
+  border-radius: 12px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+
+.vital-card:nth-child(1) {
+  background: #e0f5fa;
+}
+
+.vital-card:nth-child(2) {
+  background: #ffe6e9;
+}
+
+.vital-card:nth-child(3) {
+  background: #fde4f0;
+}
+
+.vital-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.vital-card h3 {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.vital-card strong {
+  font-size: 20px;
+}
+
+.vital-card span {
+  font-size: 11px;
+  color: #555;
+}
+
+.vital-icon {
+  width: 52px;
+  height: 52px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #ffffff;
+
+  margin-bottom: 14px;
+}
+
+.vital-card {
+  min-height: 150px;
+
+  padding: 18px;
+
+  border-radius: 12px;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.vital-card.respiratory {
+  background: #dff6fb;
+}
+
+.vital-card.temperature {
+  background: #ffe4e8;
+}
+
+.vital-card.heart {
+  background: #fce2ef;
+}
+
+.vital-title {
+  font-size: 13px;
+  color: #072635;
+
+  margin-bottom: 4px;
+}
+
+.vital-value {
+  font-size: 20px;
+  color: #072635;
+
+  margin-bottom: 4px;
+}
+
+.vital-status {
+  font-size: 11px;
+  color: #666;
+}
+
+/* Blood pressure chart */
+.blood-pressure-content {
+  display: flex;
+  gap: 20px;
+  margin-top: 16px;
+}
+
+.blood-pressure-summary {
+  width: 110px;
+  flex-shrink: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.pressure-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.pressure-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  font-size: 11px;
+  color: #555;
+}
+
+.pressure-item strong {
+  font-size: 22px;
+}
+
+.pressure-item > span:last-child {
+  font-size: 10px;
+  color: #555;
+}
+
+.pressure-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.pressure-dot.systolic {
+  background: #e66ac2;
+}
+
+.pressure-dot.diastolic {
+  background: #8d7bdc;
+}
+
+/* diagnostic list css */
+.diagnostic-list {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.diagnostic-list h2 {
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+.diagnostic-table {
+  width: 100%;
+}
+
+.diagnostic-table-header,
+.diagnostic-row {
+  display: grid;
+  grid-template-columns: 1fr 1.8fr 1fr;
+  align-items: center;
+  column-gap: 20px;
+}
+
+.diagnostic-table-header {
+  padding: 10px 12px;
+  background: #f5f6f7;
+  border-radius: 20px;
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.diagnostic-table-body {
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.diagnostic-row {
+  min-height: 48px;
+  padding: 10px 12px;
+
+  border-bottom: 1px solid #eeeeee;
+
+  font-size: 11px;
+  color: #444;
+}
+
+.diagnostic-row > span:first-child {
+  color: #072635;
+  font-weight: 500;
+}
+
+.diagnostic-row > span:nth-child(2) {
+  color: #555;
+}
+
+.diagnostic-row > span:last-child {
+  color: #555;
+}
+
+/* patient profile css */
+.patient-profile {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 24px 20px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.profile-image {
+  width: 120px;
+  height: 120px;
+  margin-bottom: 16px;
+}
+
+.profile-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.patient-profile h2 {
+  font-size: 18px;
+  margin-bottom: 24px;
+}
+
+.profile-information {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.profile-info-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.profile-info-icon {
+  width: 34px;
+  height: 34px;
+
+  border-radius: 50%;
+  background: #f4f6f7;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+}
+
+.profile-info-item > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.profile-info-item span:not(.profile-info-icon) {
+  font-size: 10px;
+  color: #666;
+}
+
+.profile-info-item strong {
+  font-size: 11px;
+  color: #072635;
+}
+
+.show-information-button {
+  width: 150px;
+  margin-top: 24px;
+  padding: 10px 16px;
+
+  border-radius: 20px;
+  background: #01d9c2;
+
+  font-size: 10px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+/* lab results css */
+.lab-results {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.lab-results h2 {
+  font-size: 18px;
+  margin-bottom: 16px;
+}
+
+.lab-results-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.lab-result-item {
+  min-height: 44px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 8px;
+
+  border-bottom: 1px solid #eeeeee;
+}
+
+.lab-result-item:last-child {
+  border-bottom: none;
+}
+
+.lab-result-item span {
+  font-size: 11px;
+  color: #444;
+}
+
+.download-button {
+  width: 28px;
+  height: 28px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  background: transparent;
+
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* main layout css */
+.app {
+  min-height: 100vh;
+  padding: 20px 22px;
+  background: #f6f7f8;
+}
+
+.topbar {
+  height: 84px;
+
+  background: #ffffff;
+  border-radius: 42px;
+
+  display: flex;
+  align-items: center;
+
+  padding: 0 34px;
+
+  margin-bottom: 22px;
+}
+
+.dashboard {
+  display: grid;
+
+  grid-template-columns:
+    290px
+    minmax(0, 1fr)
+    300px;
+
+  gap: 22px;
+
+  align-items: start;
+}
+
+.patients-sidebar {
+  background: #ffffff;
+  border-radius: 16px;
+
+  min-height: calc(100vh - 126px);
+}
+
+.main-content {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.right-sidebar {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* desktop */
+@media (max-width: 1200px) {
+  .dashboard {
+    grid-template-columns: 250px minmax(0, 1fr);
+  }
+
+  .right-sidebar {
+    grid-column: 1 / -1;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* mobile breakpoint */
+@media (max-width: 768px) {
+  .app {
+    padding: 12px;
+  }
+
+  .topbar {
+    height: auto;
+    min-height: 70px;
+
+    border-radius: 20px;
+
+    padding: 16px 20px;
+  }
+
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .patients-sidebar {
+    min-height: auto;
+  }
+
+  .right-sidebar {
+    grid-column: auto;
+
+    grid-template-columns: 1fr;
+  }
+}
